@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEE MIN KYO — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+  :root{
+    --bg:#e9e9e9;
+    --divider:#c4c4c4;
+    --menu:#505050;
+    --menu-active:#e3872f;
+    --title:#262626;
+    --subtitle:#434343;
+    --body-text:#5a5a5a;
+    --box:#c9c9c9;
+    --box-hover:#bdbdbd;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    color:var(--title);
+    min-height:100vh;
+  }
+  body.intro-active{overflow:hidden;height:100vh;}
+  button{font-family:inherit;}
+
+  /* ================= INTRO ================= */
+  #intro{
+    position:fixed;inset:0;z-index:200;
+    background:#f1f1f1;color:#000;
+    display:flex;align-items:center;justify-content:flex-start;
+    padding-left:max(20px,2.8vw);
+    cursor:pointer;
+    transition:opacity .8s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #intro[hidden]{display:none;}
+  #intro:focus-visible{outline:2px solid var(--menu-active);outline-offset:-6px;}
+  #intro.leaving{opacity:0;pointer-events:none;}
+  .intro-inner{
+    display:flex;flex-direction:column;
+    min-width:clamp(300px,26.4vw,497px);
+    max-width:calc(100vw - 40px);
+    transition:transform .7s cubic-bezier(.4,0,.2,1), opacity .6s ease;
+  }
+  #intro.leaving .intro-inner{transform:translateX(-32px);opacity:0;}
+  .i-top{
+    display:flex;align-items:baseline;gap:14px;
+    padding-left:14px;margin-bottom:18px;
+    animation:rise .8s .1s both cubic-bezier(.2,.7,.2,1);
+  }
+  .i-portfolio{font-size:clamp(24px,2.1vw,40px);font-weight:300;letter-spacing:-.2px;}
+  .i-year{font-size:clamp(15px,1.3vw,24px);font-weight:400;}
+  .i-name{
+    display:flex;align-items:flex-end;gap:clamp(16px,2.1vw,40px);
+    padding-left:6px;padding-bottom:6px;
+    animation:rise .8s .25s both cubic-bezier(.2,.7,.2,1);
+  }
+  .i-ko{
+    font-family:'Black Han Sans','Pretendard',sans-serif;
+    font-weight:400;
+    font-size:clamp(60px,5.3vw,104px);
+    line-height:1;letter-spacing:0;
+  }
+  .i-en{
+    font-size:clamp(15px,1.3vw,24px);font-weight:400;
+    padding-bottom:clamp(4px,.5vw,10px);white-space:nowrap;
+  }
+  .i-rule{
+    height:3px;background:#000;
+    transform-origin:left center;
+    animation:draw .9s .45s both cubic-bezier(.2,.7,.2,1);
+  }
+  .i-roles{
+    list-style:none;margin:16px 0 0;padding:0 0 0 14px;
+    animation:rise .8s .65s both cubic-bezier(.2,.7,.2,1);
+  }
+  .i-roles li{font-size:clamp(15px,1.3vw,24px);font-weight:400;line-height:1.8;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  @keyframes draw{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  /* ================= SITE ================= */
+  .page-frame{
+    max-width:1100px;
+    margin:24px auto;
+    border:1px solid var(--divider);
+    padding:56px 64px 32px;
+    min-height:90vh;
+    display:flex;
+    flex-direction:column;
+    transition:opacity .9s ease .15s, transform .9s cubic-bezier(.2,.7,.2,1) .15s, visibility 0s;
+  }
+  body.intro-active .page-frame{
+    opacity:0;transform:translateY(14px);visibility:hidden;transition:none;
+  }
+  header{text-align:center;margin-bottom:48px;position:relative;}
+  h1.site-title{
+    font-size:40px;font-weight:500;letter-spacing:6px;color:var(--title);margin:0 0 18px;
+  }
+  .site-subtitle{font-size:14px;letter-spacing:3px;color:var(--subtitle);font-weight:400;}
+  .site-subtitle .divider-dot{margin:0 14px;color:var(--divider);}
+
+  nav.tabs{
+    display:flex;align-items:center;justify-content:center;gap:40px;margin-bottom:56px;
+  }
+  nav.tabs .line{flex:1;max-width:420px;height:1px;background:var(--divider);}
+  nav.tabs button{
+    background:none;border:none;cursor:pointer;
+    font-size:15px;letter-spacing:2px;color:var(--menu);
+    padding:4px 2px 8px;border-bottom:2px solid transparent;
+  }
+  nav.tabs button.active{color:var(--menu-active);border-bottom-color:var(--menu-active);}
+  nav.tabs button:focus-visible,
+  .detail-back:focus-visible{outline:2px solid var(--menu-active);outline-offset:2px;}
+  main{flex:1;}
+
+  .empty-mark{color:#8a8a8a;font-size:13px;letter-spacing:1px;}
+  .empty-note{color:#7a7a7a;font-size:13px;margin:40px 0;}
+
+  /* ---------- ART grid ---------- */
+  .art-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .art-item{
+    position:relative;aspect-ratio:16/9.3;background:var(--box);overflow:hidden;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .art-item:hover{background:var(--box-hover);}
+  .art-item img{width:100%;height:100%;object-fit:cover;display:block;}
+  .art-item .edit-overlay{
+    position:absolute;inset:0;background:rgba(0,0,0,.45);
+    display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  }
+  .admin-on .art-item .edit-overlay{display:flex;}
+  .edit-overlay button,.edit-overlay label{
+    background:#fff;color:#262626;border:none;padding:8px 14px;font-size:12px;
+    letter-spacing:1px;cursor:pointer;border-radius:2px;
+  }
+  .art-item input.title-edit{
+    position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;padding:4px 6px;
+    border:1px solid var(--divider);width:70%;display:none;font-family:inherit;
+  }
+  .admin-on .art-item input.title-edit{display:block;}
+  .art-item .art-title-label{
+    position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px;letter-spacing:1px;
+    text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;
+  }
+
+  /* ---------- ART detail (프로젝트 페이지) ---------- */
+  .detail-back{
+    background:none;border:none;cursor:pointer;color:var(--menu);
+    font-size:13px;letter-spacing:2px;margin:0 0 32px;padding:0;
+  }
+  .project-title{
+    font-size:18px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+    color:var(--title);margin:0 0 24px;
+  }
+  .project-desc{
+    font-size:13px;line-height:1.75;color:var(--body-text);
+    white-space:pre-wrap;max-width:880px;margin:0;
+  }
+  .project-section-label{
+    font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+    color:var(--title);margin:64px 0 24px;
+  }
+  .project-head + .project-images,
+  .project-head + .project-section-label{margin-top:48px;}
+  .project-images img{display:block;width:100%;height:auto;margin:0 0 20px;}
+
+  /* admin form on detail */
+  .adm-box{border:1px solid var(--divider);padding:16px;margin-bottom:16px;background:#efefef;}
+  .adm-box h3{font-size:12px;letter-spacing:1px;margin:0 0 10px;color:var(--subtitle);font-weight:600;}
+  .adm-box input[type=text],.adm-box textarea{
+    width:100%;border:1px solid var(--divider);background:#f8f8f8;padding:9px 10px;
+    font-size:14px;font-family:inherit;color:var(--title);
+  }
+  .adm-box textarea{min-height:150px;resize:vertical;line-height:1.7;}
+  .adm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;}
+  .adm-row.head{margin:0 0 10px;}
+  .adm-row.head input{flex:1;min-width:160px;}
+  .btn-mini{
+    background:#505050;color:#fff;border:none;padding:6px 10px;font-size:11px;
+    letter-spacing:1px;cursor:pointer;
+  }
+  .btn-mini:hover{background:#262626;}
+  .btn-mini.danger{background:#9b3b2e;}
+  .btn-mini.danger:hover{background:#7d2f25;}
+  .btn-mini.primary,.btn-primary-lg{background:var(--menu-active);color:#262626;font-weight:600;}
+  .btn-mini.primary:hover,.btn-primary-lg:hover{background:#d27a26;}
+  .btn-primary-lg{border:none;padding:11px 22px;font-size:13px;letter-spacing:1px;cursor:pointer;}
+  .file-btn{display:inline-block;}
+  .thumb-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
+  .thumb{width:148px;}
+  .thumb img{width:100%;height:96px;object-fit:cover;display:block;background:var(--box);}
+  .thumb .adm-row{margin-top:6px;gap:4px;}
+  .thumb-preview{width:200px;aspect-ratio:16/9.3;background:var(--box);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .thumb-preview img{width:100%;height:100%;object-fit:cover;}
+  .adm-actions{display:flex;gap:10px;margin:8px 0 0;flex-wrap:wrap;}
+
+  /* ---------- ABOUT ---------- */
+  .about-wrap{display:grid;grid-template-columns:300px 1fr;gap:56px;}
+  .about-photo{
+    width:100%;aspect-ratio:1/1.15;background:var(--box);position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover;}
+  .about-photo .edit-overlay{
+    position:absolute;inset:0;background:rgba(0,0,0,.45);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  }
+  .about-info p{margin:0 0 20px;font-size:14px;color:var(--title);line-height:1.6;}
+  .about-info p b{font-weight:600;color:var(--subtitle);margin-right:6px;}
+  .about-info .field-edit{
+    display:none;width:100%;border:1px solid var(--divider);background:#f2f2f2;
+    padding:6px 8px;font-size:13px;font-family:inherit;margin-top:4px;
+  }
+  .admin-on .about-info .field-edit{display:block;}
+  .admin-on .about-info .field-static{display:none;}
+  .about-divider{grid-column:1/-1;height:1px;background:var(--divider);margin:8px 0 28px;}
+  .about-sections{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;}
+  .about-section h3{font-size:14px;color:var(--title);font-weight:600;margin:0 0 10px;}
+  .about-section .field-static{
+    font-size:13px;color:var(--subtitle);line-height:1.8;white-space:pre-wrap;min-height:20px;
+  }
+  .about-section textarea.field-edit{
+    display:none;width:100%;min-height:100px;border:1px solid var(--divider);
+    background:#f2f2f2;padding:8px;font-size:13px;font-family:inherit;resize:vertical;
+  }
+  .admin-on .about-section textarea.field-edit{display:block;}
+  .admin-on .about-section .field-static{display:none;}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:64px;}
+  .footer-line{height:1px;background:var(--divider);margin-bottom:14px;}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;}
+  .copyright{font-size:12px;color:var(--subtitle);}
+  .social-icons{display:flex;gap:10px;}
+  .social-icons a{
+    width:30px;height:30px;border-radius:50%;background:#d6d6d6;
+    display:flex;align-items:center;justify-content:center;color:#555;text-decoration:none;
+  }
+  .social-icons a:hover{background:#c9c9c9;}
+  .social-icons a:focus-visible{outline:2px solid var(--menu-active);outline-offset:2px;}
+  .footer-edit-row{display:none;gap:16px;margin-top:12px;font-size:12px;flex-wrap:wrap;}
+  .admin-on .footer-edit-row{display:flex;}
+  .footer-edit-row input{
+    border:1px solid var(--divider);background:#f2f2f2;padding:5px 7px;font-size:12px;
+    font-family:inherit;flex:1;min-width:0;
+  }
+  .footer-edit-row label{display:flex;align-items:center;gap:6px;flex:1;min-width:200px;color:var(--subtitle);}
+
+  /* ---------- ADMIN CONTROL ---------- */
+  .admin-toggle{
+    position:fixed;right:18px;bottom:18px;background:#505050;color:#fff;border:none;
+    width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:50;
+  }
+  .admin-toggle.is-on{background:var(--menu-active);}
+  .admin-bar{
+    position:fixed;left:0;right:0;bottom:0;background:#262626;color:#fff;display:none;
+    align-items:center;justify-content:center;gap:18px;padding:10px 16px;
+    font-size:12px;letter-spacing:1px;z-index:49;flex-wrap:wrap;
+  }
+  .admin-bar.show{display:flex;}
+  .admin-bar button{
+    background:none;border:1px solid #6b6b6b;color:#fff;padding:6px 12px;
+    font-size:12px;cursor:pointer;letter-spacing:1px;
+  }
+  .admin-bar button:hover{border-color:#fff;}
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;
+    align-items:center;justify-content:center;z-index:300;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:#f4f4f4;padding:32px 30px;width:320px;max-width:92vw;border:1px solid var(--divider);}
+  .modal-box h2{font-size:15px;margin:0 0 18px;color:var(--title);letter-spacing:1px;}
+  .modal-box p.hint{font-size:12px;color:var(--subtitle);margin:-6px 0 16px;line-height:1.6;}
+  .modal-box input{
+    width:100%;padding:9px 10px;margin-bottom:12px;font-size:13px;
+    border:1px solid var(--divider);font-family:inherit;background:#fff;
+  }
+  .modal-box .modal-actions{display:flex;gap:8px;margin-top:6px;}
+  .modal-box button{flex:1;padding:9px 0;font-size:12px;letter-spacing:1px;cursor:pointer;border:none;}
+  .modal-box .btn-primary{background:var(--menu-active);color:#262626;font-weight:600;}
+  .modal-box .btn-secondary{background:#ddd;color:#333;}
+  .modal-error{color:#b3321f;font-size:11px;margin:-6px 0 10px;min-height:14px;}
+
+  .toast{
+    position:fixed;left:50%;bottom:76px;transform:translate(-50%,8px);
+    background:#262626;color:#fff;font-size:12px;letter-spacing:.5px;
+    padding:10px 16px;opacity:0;pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;z-index:400;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:720px){
+    .page-frame{padding:36px 20px 24px;margin:12px;}
+    h1.site-title{font-size:28px;letter-spacing:3px;}
+    .site-subtitle{font-size:11px;letter-spacing:2px;}
+    .site-subtitle .divider-dot{margin:0 8px;}
+    .art-grid{grid-template-columns:1fr;}
+    .about-wrap{grid-template-columns:1fr;}
+    .about-photo{max-width:240px;margin:0 auto;}
+    .about-sections{grid-template-columns:1fr;}
+    nav.tabs{gap:20px;}
+    nav.tabs .line{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important;transition-delay:0s !important;}
+  }
+</style>
+</head>
+<body class="intro-active">
+
+<!-- ================= 인트로 화면 ================= -->
+<div id="intro" role="button" tabindex="0" aria-label="포트폴리오 입장하기 — 화면 아무 곳이나 클릭">
+  <div class="intro-inner">
+    <div class="i-top"><span class="i-portfolio">Portfolio</span><span class="i-year">2026</span></div>
+    <div class="i-name"><span class="i-ko" lang="ko">이민교</span><span class="i-en">Lee Min Kyo</span></div>
+    <div class="i-rule"></div>
+    <ul class="i-roles">
+      <li>Illustrator</li>
+      <li>Concept art</li>
+      <li>Character Design</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= 사이트 ================= -->
+<div class="page-frame" id="pageFrame">
+  <header>
+    <h1 class="site-title">LEE MIN KYO</h1>
+    <div class="site-subtitle">
+      CONCEPT ART<span class="divider-dot">|</span>ILLUSTRATOR<span class="divider-dot">|</span>IP DEVELOPMENT
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="line"></div>
+    <button data-tab="art" id="tabArt">ART</button>
+    <button data-tab="about" id="tabAbout">ABOUT</button>
+    <div class="line"></div>
+  </nav>
+
+  <main id="mainContent"></main>
+
+  <footer>
+    <div class="footer-line"></div>
+    <div class="footer-row">
+      <div class="copyright" id="copyrightText">© 2026 All rights reserved.</div>
+      <div class="social-icons">
+        <a id="linkX" href="#" target="_blank" rel="noopener" title="X" aria-label="X">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.5-7.2L4.4 22H1.3l8.1-9.3L1 2h7.3l5 6.6L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg>
+        </a>
+        <a id="linkArtstation" href="#" target="_blank" rel="noopener" title="ArtStation" aria-label="ArtStation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M0 17.6l1.4 2.5c.3.6.9.9 1.5.9h16.5l-2.2-3.9H0v.5zM23.6 15.8L15.2 1.2c-.3-.6-.9-.9-1.6-.9H9.2l11.4 20 2.5-4.3c.3-.5.3-1.1 0-1.7zM12.9 15.8L7.3 6.1l-5.6 9.7h11.2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-edit-row">
+      <label>X URL <input type="text" id="editLinkX" placeholder="https://x.com/..."></label>
+      <label>ArtStation URL <input type="text" id="editLinkArtstation" placeholder="https://www.artstation.com/..."></label>
+      <label>저작권 문구 <input type="text" id="editCopyright"></label>
+    </div>
+  </footer>
+</div>
+
+<button class="admin-toggle" id="adminToggle" title="관리자 모드" aria-label="관리자 모드">🔒</button>
+<div class="admin-bar" id="adminBar">
+  <span>관리자 모드 — 그림과 글을 수정할 수 있습니다</span>
+  <button id="btnChangePw">비밀번호 변경</button>
+  <button id="btnLogout">로그아웃</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 비밀번호 최초 설정 -->
+<div class="modal-overlay" id="modalSetup">
+  <div class="modal-box">
+    <h2>관리자 비밀번호 설정</h2>
+    <p class="hint">아직 관리자 비밀번호가 설정되지 않았습니다.<br>담당자만 아는 비밀번호를 설정해주세요.</p>
+    <input type="password" id="setupPw1" placeholder="새 비밀번호">
+    <input type="password" id="setupPw2" placeholder="비밀번호 확인">
+    <div class="modal-error" id="setupError"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="setupCancel">취소</button>
+      <button class="btn-primary" id="setupConfirm">설정 완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- 로그인 -->
+<div class="modal-overlay" id="modalLogin">
+  <div class="modal-box">
+    <h2>관리자 로그인</h2>
+    <input type="password" id="loginPw" placeholder="비밀번호">
+    <div class="modal-error" id="loginError"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="loginCancel">취소</button>
+      <button class="btn-primary" id="loginConfirm">로그인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 비밀번호 변경 -->
+<div class="modal-overlay" id="modalChangePw">
+  <div class="modal-box">
+    <h2>비밀번호 변경</h2>
+    <input type="password" id="curPw" placeholder="현재 비밀번호">
+    <input type="password" id="newPw1" placeholder="새 비밀번호">
+    <input type="password" id="newPw2" placeholder="새 비밀번호 확인">
+    <div class="modal-error" id="changePwError"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="changePwCancel">취소</button>
+      <button class="btn-primary" id="changePwConfirm">변경</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     저장소: IndexedDB (그림이 많아도 용량 걱정 없이 저장)
+     - 이전 버전(localStorage)에 저장된 내용은 자동으로 가져옵니다.
+     ========================================================= */
+  var DB_NAME = 'lmk_portfolio_db', STORE = 'kv', STATE_KEY = 'state';
+  var LEGACY_KEY = 'lmk_portfolio_data_v1', SESSION_KEY = 'lmk_portfolio_admin_session';
+  var warnedStorage = false;
+
+  var sess = {
+    get:function(){ try{ return sessionStorage.getItem(SESSION_KEY) === 'true'; }catch(e){ return false; } },
+    set:function(on){ try{ if(on) sessionStorage.setItem(SESSION_KEY,'true'); else sessionStorage.removeItem(SESSION_KEY); }catch(e){} }
+  };
+
+  var dbPromise = null;
+  function getDB(){
+    if(!dbPromise){
+      dbPromise = new Promise(function(res, rej){
+        try{
+          var r = indexedDB.open(DB_NAME, 1);
+          r.onupgradeneeded = function(){ r.result.createObjectStore(STORE); };
+          r.onsuccess = function(){ res(r.result); };
+          r.onerror = function(){ rej(r.error); };
+        }catch(e){ rej(e); }
+      });
+    }
+    return dbPromise;
+  }
+  function idbGet(key){
+    return getDB().then(function(db){
+      return new Promise(function(res, rej){
+        var q = db.transaction(STORE,'readonly').objectStore(STORE).get(key);
+        q.onsuccess = function(){ res(q.result); };
+        q.onerror = function(){ rej(q.error); };
+      });
+    });
+  }
+  function idbSet(key, val){
+    return getDB().then(function(db){
+      return new Promise(function(res, rej){
+        var tx = db.transaction(STORE,'readwrite');
+        tx.objectStore(STORE).put(val, key);
+        tx.oncomplete = function(){ res(); };
+        tx.onerror = function(){ rej(tx.error); };
+        tx.onabort = function(){ rej(tx.error); };
+      });
+    });
+  }
+
+  function makeDefault(){
+    var arr = [];
+    for(var i=0;i<6;i++) arr.push({image:null, title:'', desc:'', sections:[]});
+    return {
+      adminPasswordHash:null,
+      social:{ x:'https://x.com/mk1_tourist', artstation:'https://www.artstation.com/lmk001' },
+      copyright:'© 2026 All rights reserved.',
+      art:arr,
+      about:{
+        photo:null, name:'이민교', job:'아티스트', contact:'minkyo.art@gmail.com',
+        socialText:'X / artstation', workExperience:'', publications:'', exhibitions:'', interviews:''
+      }
+    };
+  }
+  function normalize(p){
+    var d = makeDefault();
+    if(!p) return d;
+    d.adminPasswordHash = p.adminPasswordHash || null;
+    d.social = Object.assign(d.social, p.social || {});
+    d.copyright = p.copyright || d.copyright;
+    if(Array.isArray(p.art)){
+      for(var i=0;i<6;i++){
+        var s = p.art[i] || {};
+        d.art[i] = {
+          image:s.image || null, title:s.title || '', desc:s.desc || '',
+          sections:Array.isArray(s.sections) ? s.sections.map(function(x){
+            return {label:(x && x.label) || '', images:(x && Array.isArray(x.images)) ? x.images : []};
+          }) : []
+        };
+      }
+    }
+    d.about = Object.assign(d.about, p.about || {});
+    return d;
+  }
+  function legacy(){
+    try{ var raw = localStorage.getItem(LEGACY_KEY); if(raw) return normalize(JSON.parse(raw)); }catch(e){}
+    return null;
+  }
+  function loadData(){
+    return idbGet(STATE_KEY).then(function(v){
+      if(v) return normalize(v);
+      return legacy() || makeDefault();
+    }).catch(function(){
+      return legacy() || makeDefault();
+    });
+  }
+
+  var toastEl = document.getElementById('toast'), toastTimer = null;
+  function toast(msg, ms){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 2000);
+  }
+
+  var state = makeDefault();
+  function saveData(){
+    return idbSet(STATE_KEY, state).catch(function(){
+      if(!warnedStorage){
+        warnedStorage = true;
+        toast('이 환경에서는 저장이 지원되지 않아, 새로고침하면 편집 내용이 사라질 수 있습니다.', 5000);
+      }
+    });
+  }
+
+  /* ---------- 이미지 처리 (용량 줄이기) ---------- */
+  function readFile(file){
+    return new Promise(function(res, rej){
+      var r = new FileReader();
+      r.onload = function(){ res(r.result); };
+      r.onerror = function(){ rej(r.error); };
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImg(src){
+    return new Promise(function(res, rej){
+      var im = new Image();
+      im.onload = function(){ res(im); };
+      im.onerror = rej;
+      im.src = src;
+    });
+  }
+  function processImage(file){
+    return readFile(file).then(function(url){
+      if(file.type === 'image/gif' || file.type === 'image/svg+xml') return url;
+      return loadImg(url).then(function(im){
+        var max = 2400, w = im.naturalWidth, h = im.naturalHeight;
+        var sc = Math.min(1, max / Math.max(w, h));
+        if(sc === 1 && file.size < 700*1024) return url;
+        var c = document.createElement('canvas');
+        c.width = Math.round(w*sc); c.height = Math.round(h*sc);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(im, 0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.9);
+      });
+    });
+  }
+  function processFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    return Promise.all(files.map(processImage));
+  }
+
+  /* ---------- 비밀번호 해시 ---------- */
+  function hashText(text){
+    if(window.crypto && window.crypto.subtle){
+      var enc = new TextEncoder().encode(text);
+      return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+        return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+      });
+    }
+    return Promise.resolve(btoa(unescape(encodeURIComponent(text))));
+  }
+
+  /* ---------- DOM ---------- */
+  var intro = document.getElementById('intro');
+  var pageFrame = document.getElementById('pageFrame');
+  var mainContent = document.getElementById('mainContent');
+  var tabArt = document.getElementById('tabArt');
+  var tabAbout = document.getElementById('tabAbout');
+  var adminToggle = document.getElementById('adminToggle');
+  var adminBar = document.getElementById('adminBar');
+  var linkX = document.getElementById('linkX');
+  var linkArtstation = document.getElementById('linkArtstation');
+  var editLinkX = document.getElementById('editLinkX');
+  var editLinkArtstation = document.getElementById('editLinkArtstation');
+  var copyrightText = document.getElementById('copyrightText');
+  var editCopyright = document.getElementById('editCopyright');
+
+  var isAdmin = sess.get();
+  var currentTab = 'art';
+  var currentDetailIndex = null;
+  var introActive = (!location.hash || location.hash === '#');
+
+  function esc(str){
+    if(!str) return '';
+    return String(str).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+
+  function applyAdmin(){
+    pageFrame.classList.toggle('admin-on', isAdmin);
+    adminToggle.classList.toggle('is-on', isAdmin);
+    adminToggle.textContent = isAdmin ? '🔓' : '🔒';
+    adminBar.classList.toggle('show', isAdmin && !introActive);
+  }
+
+  function renderFooter(){
+    linkX.href = state.social.x || '#';
+    linkArtstation.href = state.social.artstation || '#';
+    editLinkX.value = state.social.x || '';
+    editLinkArtstation.value = state.social.artstation || '';
+    copyrightText.textContent = state.copyright;
+    editCopyright.value = state.copyright;
+  }
+  editLinkX.addEventListener('change', function(){ state.social.x = editLinkX.value.trim(); saveData(); renderFooter(); });
+  editLinkArtstation.addEventListener('change', function(){ state.social.artstation = editLinkArtstation.value.trim(); saveData(); renderFooter(); });
+  editCopyright.addEventListener('change', function(){
+    state.copyright = editCopyright.value.trim() || makeDefault().copyright;
+    saveData(); renderFooter();
+  });
+
+  /* =========================================================
+     ART 목록 (6등분)
+     ========================================================= */
+  function renderArtGrid(){
+    var html = '<div class="art-grid">';
+    state.art.forEach(function(item, i){
+      html += '<div class="art-item" data-index="'+i+'">';
+      if(item.image) html += '<img src="'+item.image+'" alt="'+esc(item.title || ('작품 '+(i+1)))+'">';
+      else html += '<span class="empty-mark">이미지 없음</span>';
+      if(item.title) html += '<div class="art-title-label">'+esc(item.title)+'</div>';
+      html += '<div class="edit-overlay">';
+      html += '<label>대표 이미지 업로드<input type="file" accept="image/*" data-upload="thumb" data-i="'+i+'" style="display:none;"></label>';
+      if(item.image) html += '<button type="button" data-act="thumb-remove" data-i="'+i+'">이미지 삭제</button>';
+      html += '</div>';
+      html += '<input type="text" class="title-edit" data-field="grid-title" data-i="'+i+'" placeholder="작품 제목" value="'+esc(item.title)+'">';
+      html += '</div>';
+    });
+    html += '</div>';
+    mainContent.innerHTML = html;
+  }
+
+  /* =========================================================
+     ART 상세 (제목 + 설명 + 섹션별 여러 그림)
+     ========================================================= */
+  function renderDetail(idx){
+    var item = state.art[idx];
+    var h = '<button class="detail-back" data-act="back">← ART</button>';
+
+    if(!isAdmin){
+      h += '<article>';
+      h += '<div class="project-head"><h2 class="project-title">'+(esc(item.title) || '제목 없음')+'</h2>';
+      if(item.desc) h += '<p class="project-desc">'+esc(item.desc)+'</p>';
+      h += '</div>';
+      var shown = 0;
+      item.sections.forEach(function(sec){
+        if(!sec.label && !sec.images.length) return;
+        shown++;
+        if(sec.label) h += '<h3 class="project-section-label">'+esc(sec.label)+'</h3>';
+        if(sec.images.length){
+          h += '<div class="project-images">';
+          sec.images.forEach(function(src){ h += '<img src="'+src+'" alt="'+esc(sec.label || item.title)+'" loading="lazy">'; });
+          h += '</div>';
+        }
+      });
+      if(!shown) h += '<p class="empty-note">등록된 그림이 아직 없습니다.</p>';
+      h += '</article>';
+      mainContent.innerHTML = h;
+      return;
+    }
+
+    // ----- 관리자 편집 화면 -----
+    h += '<div class="adm-box"><h3>대표 이미지 (ART 목록에 보이는 이미지)</h3>';
+    h += '<div class="thumb-preview">'+(item.image ? '<img src="'+item.image+'" alt="">' : '<span class="empty-mark">이미지 없음</span>')+'</div>';
+    h += '<div class="adm-row"><label class="btn-mini file-btn">이미지 업로드<input type="file" accept="image/*" data-upload="thumb" data-i="'+idx+'" style="display:none;"></label>';
+    if(item.image) h += '<button class="btn-mini danger" data-act="thumb-remove" data-i="'+idx+'">삭제</button>';
+    h += '</div></div>';
+
+    h += '<div class="adm-box"><h3>프로젝트 제목</h3><input type="text" id="dTitle" value="'+esc(item.title)+'" placeholder="예: DOOM: THE DARK AGES">';
+    h += '<h3 style="margin-top:14px;">설명 (줄바꿈이 그대로 표시됩니다)</h3><textarea id="dDesc" placeholder="프로젝트 설명, 담당 역할, 저작권 표기 등을 적어주세요.">'+esc(item.desc)+'</textarea></div>';
+
+    item.sections.forEach(function(sec, s){
+      h += '<div class="adm-box">';
+      h += '<div class="adm-row head"><input type="text" data-label-s="'+s+'" value="'+esc(sec.label)+'" placeholder="섹션 이름 (예: CHARACTERS)">';
+      h += '<button class="btn-mini" data-act="sec-up" data-s="'+s+'" title="위로">↑</button>';
+      h += '<button class="btn-mini" data-act="sec-down" data-s="'+s+'" title="아래로">↓</button>';
+      h += '<button class="btn-mini danger" data-act="sec-del" data-s="'+s+'">섹션 삭제</button></div>';
+      h += '<div class="thumb-list">';
+      sec.images.forEach(function(src, m){
+        h += '<div class="thumb"><img src="'+src+'" alt=""><div class="adm-row">';
+        h += '<button class="btn-mini" data-act="img-left" data-s="'+s+'" data-m="'+m+'" title="앞으로">←</button>';
+        h += '<button class="btn-mini" data-act="img-right" data-s="'+s+'" data-m="'+m+'" title="뒤로">→</button>';
+        h += '<button class="btn-mini danger" data-act="img-del" data-s="'+s+'" data-m="'+m+'">삭제</button>';
+        h += '</div></div>';
+      });
+      h += '</div>';
+      h += '<div class="adm-row"><label class="btn-mini file-btn">+ 이미지 추가 (여러 장 선택 가능)<input type="file" accept="image/*" multiple data-upload="section" data-i="'+idx+'" data-s="'+s+'" style="display:none;"></label></div>';
+      h += '</div>';
+    });
+
+    h += '<div class="adm-actions"><button class="btn-mini" data-act="sec-add">+ 섹션 추가</button></div>';
+    h += '<div class="adm-actions" style="margin-top:20px;"><button class="btn-primary-lg" data-act="save">저장</button></div>';
+    mainContent.innerHTML = h;
+  }
+
+  function collectDetail(){
+    if(currentDetailIndex === null) return;
+    var item = state.art[currentDetailIndex];
+    var t = document.getElementById('dTitle'), d = document.getElementById('dDesc');
+    if(t) item.title = t.value.trim();
+    if(d) item.desc = d.value.replace(/\s+$/,'');
+    mainContent.querySelectorAll('[data-label-s]').forEach(function(el){
+      var s = parseInt(el.getAttribute('data-label-s'), 10);
+      if(item.sections[s]) item.sections[s].label = el.value.trim();
+    });
+  }
+  function swap(arr, a, b){
+    if(a < 0 || b < 0 || a >= arr.length || b >= arr.length) return;
+    var tmp = arr[a]; arr[a] = arr[b]; arr[b] = tmp;
+  }
+
+  function goToDetail(idx){ location.hash = 'art/'+idx; }
+
+  /* =========================================================
+     ABOUT
+     ========================================================= */
+  function aboutField(label, value, key){
+    return '<p><span class="field-static"><b>'+label+':</b>'+esc(value)+'</span>'+
+      '<input type="text" class="field-edit" data-about="'+key+'" value="'+esc(value)+'" placeholder="'+label+'"></p>';
+  }
+  function aboutSection(label, value, key){
+    return '<div class="about-section"><h3>'+label+':</h3>'+
+      '<div class="field-static">'+(esc(value) || '&nbsp;')+'</div>'+
+      '<textarea class="field-edit" data-about="'+key+'" placeholder="'+label+' 내용을 입력하세요">'+esc(value)+'</textarea></div>';
+  }
+  function renderAbout(){
+    var a = state.about;
+    var h = '<div class="about-wrap"><div class="about-photo">';
+    if(a.photo) h += '<img src="'+a.photo+'" alt="프로필 사진">';
+    else h += '<span class="empty-mark">사진 없음</span>';
+    if(isAdmin){
+      h += '<div class="edit-overlay"><label>사진 업로드<input type="file" accept="image/*" data-upload="about-photo" style="display:none;"></label>';
+      if(a.photo) h += '<button type="button" data-act="about-photo-remove">사진 삭제</button>';
+      h += '</div>';
+    }
+    h += '</div><div class="about-info">';
+    h += aboutField('이름', a.name, 'name');
+    h += aboutField('직업', a.job, 'job');
+    h += aboutField('연락처', a.contact, 'contact');
+    h += aboutField('소셜 미디어', a.socialText, 'socialText');
+    h += '</div><div class="about-divider"></div><div class="about-sections">';
+    h += aboutSection('업무 경험', a.workExperience, 'workExperience');
+    h += aboutSection('출판물', a.publications, 'publications');
+    h += aboutSection('갤러리 전시회', a.exhibitions, 'exhibitions');
+    h += aboutSection('인터뷰', a.interviews, 'interviews');
+    h += '</div></div>';
+    mainContent.innerHTML = h;
+  }
+
+  /* =========================================================
+     이벤트 위임 (목록/상세/소개 공통)
+     ========================================================= */
+  mainContent.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(btn){ handleAct(btn); return; }
+    var card = e.target.closest('.art-item');
+    if(card && !e.target.closest('.edit-overlay') && !e.target.closest('.title-edit')){
+      goToDetail(parseInt(card.getAttribute('data-index'), 10));
+    }
+  });
+
+  function handleAct(btn){
+    var act = btn.getAttribute('data-act');
+    var i = parseInt(btn.getAttribute('data-i'), 10);
+    var s = parseInt(btn.getAttribute('data-s'), 10);
+    var m = parseInt(btn.getAttribute('data-m'), 10);
+
+    if(act === 'back'){ location.hash = 'art'; return; }
+    if(act === 'about-photo-remove'){ state.about.photo = null; saveData(); renderAbout(); return; }
+    if(act === 'thumb-remove'){
+      collectDetail();
+      state.art[i].image = null; saveData();
+      if(currentDetailIndex !== null) renderDetail(currentDetailIndex); else renderArtGrid();
+      return;
+    }
+
+    if(currentDetailIndex === null) return;
+    collectDetail();
+    var item = state.art[currentDetailIndex];
+
+    if(act === 'save'){ saveData().then(function(){ toast('저장되었습니다'); }); renderDetail(currentDetailIndex); return; }
+    if(act === 'sec-add'){ item.sections.push({label:'', images:[]}); }
+    else if(act === 'sec-del'){
+      if(!window.confirm('이 섹션과 안의 그림을 모두 삭제할까요?')) return;
+      item.sections.splice(s, 1);
+    }
+    else if(act === 'sec-up'){ swap(item.sections, s, s-1); }
+    else if(act === 'sec-down'){ swap(item.sections, s, s+1); }
+    else if(act === 'img-del'){ item.sections[s].images.splice(m, 1); }
+    else if(act === 'img-left'){ swap(item.sections[s].images, m, m-1); }
+    else if(act === 'img-right'){ swap(item.sections[s].images, m, m+1); }
+    else return;
+    saveData();
+    renderDetail(currentDetailIndex);
+  }
+
+  mainContent.addEventListener('change', function(e){
+    var el = e.target;
+
+    // 파일 업로드
+    var kind = el.getAttribute('data-upload');
+    if(kind){
+      var files = el.files;
+      if(!files || !files.length) return;
+      var i = parseInt(el.getAttribute('data-i'), 10);
+      var s = parseInt(el.getAttribute('data-s'), 10);
+      collectDetail();
+      toast('이미지를 처리하는 중…', 4000);
+      processFiles(files).then(function(urls){
+        if(kind === 'thumb'){ state.art[i].image = urls[0]; }
+        else if(kind === 'section'){ state.art[i].sections[s].images = state.art[i].sections[s].images.concat(urls); }
+        else if(kind === 'about-photo'){ state.about.photo = urls[0]; }
+        return saveData();
+      }).then(function(){
+        toastEl.classList.remove('show');
+        if(kind === 'about-photo') renderAbout();
+        else if(currentDetailIndex !== null) renderDetail(currentDetailIndex);
+        else renderArtGrid();
+      }).catch(function(){ toast('이미지를 불러오지 못했습니다. 다른 파일로 시도해주세요.', 3500); });
+      el.value = '';
+      return;
+    }
+
+    // 목록 제목
+    if(el.getAttribute('data-field') === 'grid-title'){
+      var gi = parseInt(el.getAttribute('data-i'), 10);
+      state.art[gi].title = el.value.trim();
+      saveData(); renderArtGrid();
+      return;
+    }
+    // 소개 텍스트
+    var key = el.getAttribute('data-about');
+    if(key){
+      state.about[key] = el.value.replace(/\s+$/,'');
+      saveData();
+    }
+  });
+
+  /* =========================================================
+     라우팅 + 인트로
+     ========================================================= */
+  function render(){
+    applyAdmin();
+    if(currentTab === 'art'){
+      tabArt.classList.add('active'); tabAbout.classList.remove('active');
+      if(currentDetailIndex !== null) renderDetail(currentDetailIndex);
+      else renderArtGrid();
+    } else {
+      tabAbout.classList.add('active'); tabArt.classList.remove('active');
+      renderAbout();
+    }
+    renderFooter();
+  }
+
+  function handleHash(){
+    var hash = location.hash.replace('#','');
+    if(hash && introActive){ hideIntroNow(); }
+    if(hash.indexOf('art/') === 0){
+      var idx = parseInt(hash.split('/')[1], 10);
+      if(!isNaN(idx) && idx >= 0 && idx < 6){
+        currentTab = 'art'; currentDetailIndex = idx; render(); window.scrollTo(0,0); return;
+      }
+    }
+    if(hash === 'about'){ currentTab = 'about'; currentDetailIndex = null; render(); window.scrollTo(0,0); return; }
+    currentTab = 'art'; currentDetailIndex = null; render(); window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', handleHash);
+  tabArt.addEventListener('click', function(){ if(location.hash === '#art') handleHash(); else location.hash = 'art'; });
+  tabAbout.addEventListener('click', function(){ location.hash = 'about'; });
+
+  function hideIntroNow(){
+    introActive = false;
+    document.body.classList.remove('intro-active');
+    intro.hidden = true;
+    adminToggle.style.display = '';
+  }
+
+  // 화면 아무 곳이나 클릭 → ART 페이지로 부드럽게 전환
+  function enterSite(){
+    if(!introActive) return;
+    introActive = false;
+    intro.classList.add('leaving');
+    document.body.classList.remove('intro-active');
+    adminToggle.style.display = '';
+    if(location.hash !== '#art') location.hash = 'art'; else handleHash();
+    setTimeout(function(){ intro.hidden = true; intro.classList.remove('leaving'); }, 900);
+  }
+  intro.addEventListener('click', enterSite);
+  intro.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); enterSite(); }
+  });
+
+  /* =========================================================
+     관리자 로그인 / 비밀번호
+     ========================================================= */
+  var modalSetup = document.getElementById('modalSetup');
+  var modalLogin = document.getElementById('modalLogin');
+  var modalChangePw = document.getElementById('modalChangePw');
+
+  function closeAllModals(){
+    [modalSetup, modalLogin, modalChangePw].forEach(function(m){ m.classList.remove('show'); });
+    ['setupPw1','setupPw2','loginPw','curPw','newPw1','newPw2'].forEach(function(id){ document.getElementById(id).value = ''; });
+    ['setupError','loginError','changePwError'].forEach(function(id){ document.getElementById(id).textContent = ''; });
+  }
+
+  adminToggle.addEventListener('click', function(){
+    if(isAdmin) return;
+    (state.adminPasswordHash ? modalLogin : modalSetup).classList.add('show');
+  });
+  document.getElementById('setupCancel').addEventListener('click', closeAllModals);
+  document.getElementById('loginCancel').addEventListener('click', closeAllModals);
+  document.getElementById('changePwCancel').addEventListener('click', closeAllModals);
+
+  document.getElementById('setupConfirm').addEventListener('click', function(){
+    var p1 = document.getElementById('setupPw1').value, p2 = document.getElementById('setupPw2').value;
+    var err = document.getElementById('setupError');
+    if(p1.length < 4){ err.textContent = '비밀번호는 4자 이상 입력해주세요.'; return; }
+    if(p1 !== p2){ err.textContent = '비밀번호가 서로 다릅니다.'; return; }
+    hashText(p1).then(function(hash){
+      state.adminPasswordHash = hash; saveData();
+      isAdmin = true; sess.set(true);
+      closeAllModals(); render();
+    });
+  });
+  document.getElementById('loginConfirm').addEventListener('click', function(){
+    var p = document.getElementById('loginPw').value, err = document.getElementById('loginError');
+    hashText(p).then(function(hash){
+      if(hash === state.adminPasswordHash){ isAdmin = true; sess.set(true); closeAllModals(); render(); }
+      else err.textContent = '비밀번호가 올바르지 않습니다.';
+    });
+  });
+  document.getElementById('loginPw').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') document.getElementById('loginConfirm').click();
+  });
+  document.getElementById('btnLogout').addEventListener('click', function(){
+    collectDetail();
+    isAdmin = false; sess.set(false); render();
+  });
+  document.getElementById('btnChangePw').addEventListener('click', function(){ modalChangePw.classList.add('show'); });
+  document.getElementById('changePwConfirm').addEventListener('click', function(){
+    var cur = document.getElementById('curPw').value;
+    var n1 = document.getElementById('newPw1').value, n2 = document.getElementById('newPw2').value;
+    var err = document.getElementById('changePwError');
+    hashText(cur).then(function(curHash){
+      if(curHash !== state.adminPasswordHash){ err.textContent = '현재 비밀번호가 올바르지 않습니다.'; return; }
+      if(n1.length < 4){ err.textContent = '새 비밀번호는 4자 이상이어야 합니다.'; return; }
+      if(n1 !== n2){ err.textContent = '새 비밀번호가 서로 다릅니다.'; return; }
+      hashText(n1).then(function(newHash){
+        state.adminPasswordHash = newHash; saveData(); closeAllModals(); toast('비밀번호가 변경되었습니다');
+      });
+    });
+  });
+  [modalSetup, modalLogin, modalChangePw].forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m) closeAllModals(); });
+  });
+
+  /* ---------- 시작 ---------- */
+  if(introActive) adminToggle.style.display = 'none';
+  else hideIntroNow();
+  loadData().then(function(d){
+    state = d;
+    handleHash();
+    if(introActive) intro.focus();
+  });
+})();
+</script>
+</body>
+</html>
